@@ -1,0 +1,19 @@
+# Codecov configuration: https://docs.codecov.com/docs/codecov-yaml
+coverage:
+  status:
+    # codecov/project: total coverage after the PR must not drop more than
+    # 1% below the coverage of the base commit. Intended as a required check.
+    project:
+      default:
+        target: auto
+        threshold: 1%
+    # codecov/patch: coverage of the lines changed in the PR. Reported for
+    # information only (never fails) until there is a feel for typical values.
+    patch:
+      default:
+        target: auto
+        informational: true
+
+# Test modules live inside the package; don't count them as covered code.
+ignore:
+  - "conkit/**/tests/**"

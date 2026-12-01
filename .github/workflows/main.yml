@@ -41,7 +41,9 @@ jobs:
     - name: Run tests
       run: python -m pytest
     - name: Upload coverage to Codecov
-      if: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12' && github.event_name == 'push' }}
+      # Uploads on pull requests too, so Codecov can post codecov/project and
+      # codecov/patch statuses on them (configured in codecov.yml).
+      if: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12' }}
       uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
