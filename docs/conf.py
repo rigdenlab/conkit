@@ -46,7 +46,6 @@ extensions = [
     'sphinx.ext.mathjax',
     'sphinx.ext.viewcode',
     'sphinx.ext.napoleon',
-    'sphinxext.math_symbol_table',
 ]
 
 
@@ -95,7 +94,7 @@ release = version
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = None
+language = 'en'
 
 # There are two options for replacing |today|: either, you set today to some
 # non-false value, then it is used:
@@ -384,12 +383,12 @@ def run_figgen(_):
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
     'subprocess': ('https://docs.python.org/3', None),
-    'numpy': ('https://docs.scipy.org/doc/numpy/', None),
-    'matplotlib': ('https://matplotlib.org/', None),
+    'numpy': ('https://numpy.org/doc/stable/', None),
+    'matplotlib': ('https://matplotlib.org/stable/', None),
 }
 
 
 def setup(app):
     app.connect('builder-inited', run_apidoc)
     app.connect('builder-inited', run_figgen)
-    app.add_stylesheet("custom.css")
+    app.add_css_file("custom.css")
