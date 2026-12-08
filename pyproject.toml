@@ -32,11 +32,11 @@ classifiers = [
 dependencies = [
     "scipy",
     "cython",
-    "numpy",
+    "numpy>=2.0",
     "pandas",
     "matplotlib",
     "biopython>=1.85",
-    "scikit-learn>=1.0",
+    "scikit-learn>=1.4.2",
     "prettytable",
     "joblib",
     "gemmi",

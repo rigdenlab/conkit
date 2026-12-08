@@ -26,6 +26,21 @@ class TestMiscInit(unittest.TestCase):
         self.assertTrue(hasattr(classifier, 'predict_proba'))
         self.assertTrue(hasattr(scaler, 'transform'))
 
+    def test_load_all_bundled_models_predict(self):
+        # Every bundled model file must load and predict with the installed numpy and
+        # scikit-learn. Guards the minimum versions in pyproject.toml: the files were saved
+        # with NumPy 2 and fail to load with NumPy 1.x.
+        import numpy as np
+        loaded = {name: load_specific_validation_model(name)
+                  for name in ('RNA_AF3_dist_', 'RNA_AF3_struct_', 'RNA_DNATCO_AF3_dist_', 'RNA_DNATCO_AF3_struct_')}
+        loaded['protein'] = load_validation_model()
+        for filter_type in ('CMO', 'RF'):
+            loaded[filter_type + '_filter'] = load_filter(filter_type)
+        for name, (model, scaler) in loaded.items():
+            with self.subTest(model=name):
+                features = scaler.transform(np.zeros((3, scaler.n_features_in_)))
+                self.assertEqual(3, len(model.predict(features)))
+
     def test_normalize_1(self):
         self.assertListEqual([0.0, 0.5, 1.0], normalize([1, 2, 3]))
 

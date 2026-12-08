@@ -8,6 +8,7 @@
 *Changed*
 
 - ``ModelValidationFigure`` x-axis label updated to "Residue Number (FASTA position)" to clarify that residue positions refer to the provided FASTA sequence
+- Minimum dependency versions raised to ``numpy>=2.0`` and ``scikit-learn>=1.4.2``: the bundled classifier, scaler and filter files were saved with NumPy 2 and cannot be loaded with NumPy 1.x, and scikit-learn 1.4.2 is the first release that supports NumPy 2
 
 *Fixed*
 
